@@ -1,6 +1,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0c0f; }
-body { color: #f4f4f6; font-family: Heebo, Arial, sans-serif; cursor: none; }
+body { color: #f4f4f6; font-family: Heebo, Arial, sans-serif; }
+/* render.js adds .idle after 20 seconds without mouse movement */
+body.idle { cursor: none; }
 [hidden] { display: none !important; }
 
 /* A fixed 1920x1080 stage, scaled to the window by render.js */
