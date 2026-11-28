@@ -93,3 +93,13 @@ function renderBoard(board, screen) {
 
 window.addEventListener('resize', fitStage);
 fitStage();
+
+/* Show the mouse while it moves; hide it again after 20 seconds without movement. */
+let cursorTimer;
+function wakeCursor() {
+  document.body.classList.remove('idle');
+  clearTimeout(cursorTimer);
+  cursorTimer = setTimeout(() => document.body.classList.add('idle'), 20000);
+}
+window.addEventListener('mousemove', wakeCursor);
+wakeCursor();
