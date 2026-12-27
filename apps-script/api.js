@@ -1,7 +1,7 @@
 /** Web app endpoint. GET returns this week's board; ?date=YYYY-MM-DD previews another week. */
 const TIME_ZONE = 'Asia/Jerusalem';
 // Raise this, and EXPECTED_SCRIPT_VERSION in web/config.js, whenever any Apps Script file changes.
-const SCRIPT_VERSION = 2;
+const SCRIPT_VERSION = 3;
 
 function readTabs() {
   const tabs = {};
@@ -13,7 +13,9 @@ function readTabs() {
   return tabs;
 }
 
-const today = () => Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd');
+// The new week starts on Saturday at 21:30, so the date moves on 2.5 hours before midnight.
+const WEEK_STARTS_EARLY_MS = 2.5 * 60 * 60 * 1000;
+const today = () => Utilities.formatDate(new Date(Date.now() + WEEK_STARTS_EARLY_MS), TIME_ZONE, 'yyyy-MM-dd');
 
 function doGet(e) {
   const asked = e && e.parameter && e.parameter.date;
