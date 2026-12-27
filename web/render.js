@@ -56,7 +56,8 @@ function sectionNodes(section) {
 function cardNode(card) {
   const node = el('section', { className: card.tall ? 'card tall' : 'card' },
     el('h2', {}, el('span', {}, card.title)),
-    el('div', { className: 'body' }, el('div', {}, ...card.sections.flatMap(sectionNodes))));
+    el('div', { className: 'body' }, el('div', {}, ...card.sections.flatMap(sectionNodes))),
+    card.tall ? el('div', { className: 'clock' }) : null);
   node.style.setProperty('--c', card.color);
   return node;
 }
@@ -79,6 +80,18 @@ function fitStage() {
   document.getElementById('stage').style.transform = `translate(-50%, -50%) scale(${scale})`;
 }
 
+/* The clock at the bottom of the tall card: Israel time, 24 hours, summer and winter time automatic. */
+const clockFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+function showClock() {
+  const time = clockFormat.format(new Date());
+  document.querySelectorAll('.clock').forEach((clock) => {
+    if (clock.textContent === time) return;
+    const [hours, minutes, seconds] = time.split(':');
+    clock.replaceChildren(el('b', {}, hours), el('i', {}, ':'), el('b', {}, minutes), el('i', {}, ':'), el('b', { className: 'seconds' }, seconds));
+  });
+}
+setInterval(showClock, 200);
+
 function renderBoard(board, screen) {
   document.getElementById('brand').textContent = board.brand;
   document.getElementById('label').textContent = board.labels[screen] || '';
@@ -88,6 +101,7 @@ function renderBoard(board, screen) {
   document.getElementById('board').replaceChildren(
     ...board.cards.filter((card) => card.screen === screen).map(cardNode));
   document.getElementById('message').hidden = true;
+  showClock();
   fitCards();
 }
 

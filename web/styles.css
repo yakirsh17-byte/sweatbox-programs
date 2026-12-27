@@ -39,3 +39,7 @@ td.reps.red { font-size: 20px; }
 td.sets.superset { background: #d92b36; color: #fff; }
 .note { text-align: center; font-size: 22px; font-weight: 700; padding: 6px 12px; line-height: 1.35; }
 .tall td { height: 35px; font-size: 19px; }
+.tall .body { flex: 0 1 auto; }
+.clock { flex: 1 0 170px; display: flex; align-items: center; justify-content: center; direction: ltr; background: #0f1116; border-top: 2px solid #2c303b; font-size: 138px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clock i { font-style: normal; color: #9ba0ad; margin: 0 2px; }
+.clock .seconds { color: var(--c); }
